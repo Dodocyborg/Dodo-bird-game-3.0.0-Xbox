@@ -200,7 +200,7 @@ export class Combat {
   onPickup(pk) {
     const g = this.g;
     if (pk.kind === 'health') { g.player.heal(pk.value); g.audio.play('pickup'); g.hud.feed(`+${pk.value} HP`, '#ff5a7a'); }
-    else { const v = Math.round(pk.value * this.coinGain); g.prog.coins += v; g.audio.play('coin'); }
+    else { g.prog.coins += pk.value; g.audio.play('coin'); }
   }
 
   spawnEnemy(type) {
