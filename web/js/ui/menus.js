@@ -85,6 +85,11 @@ export class Menus {
       el.value = Number(el.value) + Number(el.step) * (nav === 'right' ? 1 : -1);
       return this.onSetting(el);
     }
+    if (el && el.tagName === 'SELECT' && (nav === 'left' || nav === 'right' || nav === 'accept')) {
+      const n = el.options.length;
+      el.selectedIndex = (el.selectedIndex + (nav === 'left' ? -1 : 1) + n) % n;
+      return this.onSetting(el);
+    }
     if (nav === 'accept' && el) {
       if (el.type === 'checkbox') { el.checked = !el.checked; return this.onSetting(el); }
       return el.click();
