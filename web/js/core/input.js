@@ -31,7 +31,8 @@ export class Input {
     this.anyPressed = false;
 
     addEventListener('keydown', (e) => {
-      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
+      if (e.target && e.target.tagName === 'INPUT') return;
+      if (e.target && e.target.tagName === 'SELECT' && e.code !== 'Escape') return;
       if (['Enter', 'NumpadEnter', 'Space'].includes(e.code) && e.target !== document.body && e.target.tagName !== 'CANVAS') return;
       if (!this.keys.has(e.code)) this.keysPressed.add(e.code);
       this.keys.add(e.code);
