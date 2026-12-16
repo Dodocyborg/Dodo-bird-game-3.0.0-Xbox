@@ -74,6 +74,7 @@ export const flow = {
 
   gameOver(sum) {
     this.state = 'gameover';
+    if (this.chatOpen) this.closeChat();
     this.input.unlock();
     this.audio.setIntensity(0);
     const nb = (f) => (f ? '<span class="new">NEW BEST</span>' : '');
