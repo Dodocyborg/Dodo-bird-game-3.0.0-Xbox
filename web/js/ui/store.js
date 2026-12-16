@@ -50,6 +50,10 @@ export class Store {
 
   isOwned(type, id) { return type === 'skin' ? this.owned.skins.includes(id) : this.owned.weapons.includes(id); }
 
+  bundleUseful(bu) {
+    return bu.grants.some((g) => (g.type === 'perk' ? (this.owned.perks[g.id] || 0) < this.shop.perks.find((p) => p.id === g.id).maxRank : !this.isOwned(g.type, g.id)));
+  }
+
   grant(type, id) {
     if (type === 'skin' && !this.owned.skins.includes(id)) this.owned.skins.push(id);
     if (type === 'weapon' && !this.owned.weapons.includes(id)) this.owned.weapons.push(id);
@@ -85,7 +89,10 @@ export class Store {
         const it = this.deals().find((x) => x.id === d.id && x.type === d.type);
         if (!it || it.deal !== Number(d.price)) { this.hud.toast('Marketplace', 'Deal expired', 'New daily deals are in.'); this.render(); break; }
         this.buy(it.cur, it.deal, `Deal: ${it.name}`, () => this.grant(it.type, it.id)); break; }
-      case 'buyBundle': { const bu = this.shop.market.bundles.find((x) => x.id === d.id); this.buy('feathers', bu.price, `Bundle: ${bu.name}`, () => bu.grants.forEach((g) => this.grant(g.type, g.id))); break; }
+      case 'buyBundle': {
+        const bu = this.shop.market.bundles.find((x) => x.id === d.id);
+        if (!this.bundleUseful(bu)) { this.audio.play('error'); break; }
+        this.buy('feathers', bu.price, `Bundle: ${bu.name}`, () => bu.grants.forEach((g) => this.grant(g.type, g.id))); break; }
       case 'deposit': if (!b.deposit(d.cur, d.all ? b.wallet(d.cur) : amt)) this.audio.play('error'); else this.audio.play('coin'); break;
       case 'withdraw': if (!b.withdraw(d.cur, d.all ? b.vault(d.cur) : amt)) this.audio.play('error'); else this.audio.play('coin'); break;
       case 'buyBucks': if (!b.buyBucks(Number(d.n))) this.audio.play('error'); else this.audio.play('buy'); break;

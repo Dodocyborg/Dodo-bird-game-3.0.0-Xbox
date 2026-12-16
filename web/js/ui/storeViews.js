@@ -55,7 +55,7 @@ Store.prototype.viewMarket = function viewMarket() {
     return `<div class="item ${it.rarity}"><span class="deal">-${Math.round(it.disc * 100)}%</span>${RAR(it.type)}<h4>${escapeHtml(it.name)}</h4><p>Daily deal</p>
       ${owned ? '<button class="btn owned" disabled>Owned</button>' : `${this.price(it.cur, it.deal, it.price)}<button class="btn" data-act="buyDeal" data-type="${it.type}" data-id="${it.id}" data-price="${it.deal}">Buy deal</button>`}</div>`;
   }).join('');
-  const bundles = m.bundles.map((bu) => `<div class="item epic"><h4>${escapeHtml(bu.name)}</h4><p>${escapeHtml(bu.desc)}</p>${this.price('feathers', bu.price)}<button class="btn" data-act="buyBundle" data-id="${bu.id}">Buy bundle</button></div>`).join('');
+  const bundles = m.bundles.map((bu) => `<div class="item epic"><h4>${escapeHtml(bu.name)}</h4><p>${escapeHtml(bu.desc)}</p>${this.bundleUseful(bu) ? `${this.price('feathers', bu.price)}<button class="btn" data-act="buyBundle" data-id="${bu.id}">Buy bundle</button>` : '<button class="btn owned" disabled>Owned</button>'}</div>`).join('');
   const sellable = this.shop.skins.filter((s) => s.price > 0 && this.owned.skins.includes(s.id) && this.save.state.skin !== s.id);
   const sells = sellable.length ? sellable.map((s) => {
     const gross = Math.floor(s.price * m.sellbackRate), fee = this.bank.fee(gross);
