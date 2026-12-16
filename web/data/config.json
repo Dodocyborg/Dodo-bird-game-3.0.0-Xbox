@@ -1,0 +1,41 @@
+{
+  "version": "3.0.0-web",
+  "player": {
+    "maxHealth": 100,
+    "walkSpeed": 8,
+    "sprintSpeed": 13,
+    "jumpVelocity": 11,
+    "flapVelocity": 8.5,
+    "gravity": 28,
+    "dashSpeed": 30,
+    "dashDuration": 0.18,
+    "dashCooldown": 1.2,
+    "groundPoundSpeed": 42,
+    "groundPoundDamage": 3,
+    "groundPoundRadius": 7,
+    "groundPoundCooldown": 3.5,
+    "pickupRadius": 2.2
+  },
+  "world": {
+    "chunkSize": 32,
+    "waterLevel": 1.2,
+    "dayLengthSeconds": 300,
+    "startTimeOfDay": 0.3
+  },
+  "waves": {
+    "baseCount": 3,
+    "perWave": 2,
+    "bossEvery": 5,
+    "spawnInterval": 0.6,
+    "interWaveDelay": 4,
+    "healBetweenWaves": 20
+  },
+  "progression": {
+    "xpBase": 100,
+    "xpGrowth": 1.35,
+    "comboWindow": 3,
+    "comboStep": 0.1,
+    "maxMultiplier": 5
+  },
+  "supportUrl": ""
+}

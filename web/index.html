@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dodo Bird 3D: Extinction Protocol - PC Web Edition</title>
+  <meta name="description" content="Dodo Bird 3D - a third-person procedural action game, ported from Xbox to the PC web browser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rajdhani:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/menus.css" />
+  <link rel="stylesheet" href="css/hud.css" />
+  <link rel="stylesheet" href="css/store.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="vignette"></div>
+  <div id="hurt-flash"></div>
+
+  <!-- ================= HUD ================= -->
+  <div id="hud" class="hidden">
+    <div class="hud-player panel">
+      <div class="lvl-badge"><span>LV</span><b id="hud-level">1</b></div>
+      <div class="bars">
+        <div class="bar hp"><div id="hp-fill" class="fill"></div><span id="hp-text">100 / 100</span></div>
+        <div class="bar xp"><div id="xp-fill" class="fill"></div></div>
+        <div class="hud-score"><span id="hud-score">0</span><small id="hud-coins">0</small></div>
+      </div>
+    </div>
+    <div class="hud-center-top">
+      <div id="hud-wave" class="wave-label">WAVE 1</div>
+      <div id="hud-objective" class="objective"></div>
+      <div id="boss-bar" class="boss hidden"><div class="boss-name" id="boss-name">VOID OVERLORD</div><div class="bar"><div id="boss-fill" class="fill"></div></div></div>
+    </div>
+    <div class="hud-map panel">
+      <canvas id="minimap" width="180" height="180"></canvas>
+      <div class="map-meta"><span id="hud-biome">Plains</span><span id="hud-time">Day</span></div>
+    </div>
+    <div id="combo" class="combo hidden"><b id="combo-count">0</b><span>COMBO</span><em id="combo-mult">x1.0</em><div class="combo-timer"><div id="combo-fill"></div></div></div>
+    <div id="feed" class="feed"></div>
+    <div class="hud-bottom">
+      <div id="weapons" class="weapons"></div>
+      <div class="abilities">
+        <div class="ability" id="ab-dash"><b>Q</b><span>DASH</span><div class="cd"></div></div>
+        <div class="ability" id="ab-pound"><b>E</b><span>POUND</span><div class="cd"></div></div>
+      </div>
+    </div>
+    <div id="crosshair"><i></i><i></i><i></i><i></i></div>
+    <div id="hitmarker"></div>
+    <div id="banner"><h2 id="banner-title"></h2><p id="banner-sub"></p></div>
+    <div id="dmg-layer"></div>
+    <div id="chat-log"></div>
+    <input id="chat-input" class="hidden" type="text" maxlength="80" autocomplete="off" placeholder="Type a command (/help)  -  Esc to cancel" />
+    <div id="pad-status" class="pad-status"></div>
+    <div id="fps" class="fps hidden"></div>
+  </div>
+
+  <div id="toasts"></div>
+
+  <!-- ================= SCREENS ================= -->
+  <section id="boot" class="screen solid">
+    <div class="logo"><small>Dodo Bird</small><h1>3D</h1><em>Extinction Protocol</em></div>
+    <div class="loader"><div id="load-fill"></div></div>
+    <p id="load-status">Loading...</p>
+    <p id="load-tip" class="tip"></p>
+  </section>
+
+  <section id="title" class="screen hidden clear">
+    <div class="logo big"><small>Dodo Bird</small><h1>3D</h1><em>Extinction Protocol</em></div>
+    <p class="press-start">Press any key or <kbd class="pad-a">A</kbd> to start</p>
+    <p class="edition">PC WEB EDITION &middot; v<span id="version"></span></p>
+  </section>
+
+  <section id="main-menu" class="screen hidden side">
+    <div class="side-panel">
+      <div class="logo small"><small>Dodo Bird</small><h1>3D</h1></div>
+      <nav class="menu-list">
+        <button data-action="survival">Survival<small>Endless waves &middot; bosses &middot; upgrades</small></button>
+        <button data-action="explore">Free Roam<small>Explore the procedural world</small></button>
+        <button data-action="store">Shop &amp; Marketplace<small>Skins, weapons, perks, daily deals</small></button>
+        <button data-action="bank">Bank<small>Deposit, interest, exchange, daily rewards</small></button>
+        <button data-action="achievements">Achievements</button>
+        <button data-action="settings">Settings</button>
+        <button data-action="controls">Controls</button>
+        <button data-action="credits">Credits</button>
+        <button data-action="support">Support the Dev<small>Tip the developer to keep updates coming</small></button>
+      </nav>
+      <div class="profile-card" id="profile-card"></div>
+    </div>
+  </section>
+
+  <section id="settings" class="screen hidden">
+    <div class="window">
+      <h2>Settings</h2>
+      <form id="settings-form" class="settings-grid" onsubmit="return false"></form>
+      <div class="row"><button data-back>Back</button></div>
+    </div>
+  </section>
+
+  <section id="controls" class="screen hidden">
+    <div class="window wide">
+      <h2>Controls</h2>
+      <div class="controls-grid">
+        <div><h3>Keyboard &amp; Mouse</h3><table id="kb-table"></table></div>
+        <div><h3>Xbox Controller</h3><table id="pad-table"></table></div>
+      </div>
+      <div class="row"><button data-back>Back</button></div>
+    </div>
+  </section>
+
+  <section id="achievements" class="screen hidden">
+    <div class="window wide">
+      <h2>Achievements <small id="ach-count"></small></h2>
+      <div id="ach-list" class="ach-list"></div>
+      <div class="row"><button data-back>Back</button></div>
+    </div>
+  </section>
+
+  <section id="credits" class="screen hidden">
+    <div class="window">
+      <h2>Credits</h2>
+      <div class="credits">
+        <p><b>Game design &amp; original Xbox version</b><br />Dodocyborg (Logan)</p>
+        <p><b>PC web edition</b><br />Built with Three.js (MIT)</p>
+        <p><b>Music &amp; sound</b><br />Procedurally synthesized in real time with WebAudio</p>
+        <p class="muted">No dodos were harmed in the making of this game.</p>
+      </div>
+      <div class="row"><button data-back>Back</button></div>
+    </div>
+  </section>
+
+  <section id="store" class="screen hidden">
+    <div class="window store-window">
+      <header class="store-head">
+        <h2>Shop &amp; Marketplace</h2>
+        <div class="wallet"><span class="cur feathers">&#10022; <b id="wallet">0</b></span><span class="cur bucks">D$ <b id="wallet-bucks">0</b></span></div>
+      </header>
+      <div class="tabs" id="store-tabs"></div>
+      <div id="store-body" class="store-body"></div>
+      <div class="row"><button data-back>Back</button></div>
+    </div>
+  </section>
+
+  <section id="pause" class="screen hidden">
+    <div class="window narrow">
+      <h2>Paused</h2>
+      <div id="pause-stats" class="pause-stats"></div>
+      <nav class="menu-list compact">
+        <button data-action="resume">Resume</button>
+        <button data-action="settings">Settings</button>
+        <button data-action="controls">Controls</button>
+        <button data-action="quit">Quit to Main Menu</button>
+      </nav>
+    </div>
+  </section>
+
+  <section id="upgrade" class="screen hidden">
+    <h2 class="upgrade-title">LEVEL UP!</h2>
+    <p class="upgrade-sub">Choose an upgrade</p>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <section id="gameover" class="screen hidden">
+    <div class="window">
+      <h2 class="danger">Extinct!</h2>
+      <div id="go-stats" class="go-stats"></div>
+      <nav class="menu-list compact">
+        <button data-action="survival">Play Again</button>
+        <button data-action="store">Shop &amp; Marketplace</button>
+        <button data-action="quit">Main Menu</button>
+      </nav>
+    </div>
+  </section>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

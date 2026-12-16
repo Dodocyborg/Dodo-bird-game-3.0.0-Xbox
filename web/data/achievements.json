@@ -1,0 +1,16 @@
+[
+  { "id": "first_peck",  "name": "First Peck",          "desc": "Defeat your first enemy",               "stat": "kills",         "target": 1 },
+  { "id": "flock_fury",  "name": "Flock Fury",          "desc": "Defeat 100 enemies (lifetime)",         "stat": "kills",         "target": 100 },
+  { "id": "extinction",  "name": "Reverse Extinction",  "desc": "Defeat 1000 enemies (lifetime)",        "stat": "kills",         "target": 1000 },
+  { "id": "wave5",       "name": "Holding the Nest",    "desc": "Reach wave 5",                          "stat": "bestWave",      "target": 5 },
+  { "id": "wave10",      "name": "Unstoppable Dodo",    "desc": "Reach wave 10",                         "stat": "bestWave",      "target": 10 },
+  { "id": "wave20",      "name": "Legend of Mauritius", "desc": "Reach wave 20",                         "stat": "bestWave",      "target": 20 },
+  { "id": "overlord",    "name": "Overlord Down",       "desc": "Defeat a Void Overlord boss",           "stat": "bossKills",     "target": 1 },
+  { "id": "combo10",     "name": "Combo Chick",         "desc": "Reach a 10x kill combo",                "stat": "bestCombo",     "target": 10 },
+  { "id": "combo30",     "name": "Combo Phoenix",       "desc": "Reach a 30x kill combo",                "stat": "bestCombo",     "target": 30 },
+  { "id": "explorer",    "name": "World Traveler",      "desc": "Visit all 5 biomes in one run",         "stat": "biomesVisited", "target": 5 },
+  { "id": "level10",     "name": "Apex Dodo",           "desc": "Reach level 10 in one run",             "stat": "bestLevel",     "target": 10 },
+  { "id": "worldgen",    "name": "Worldbuilder",        "desc": "Regenerate the world with /procedural", "stat": "worldRegens",   "target": 1 },
+  { "id": "pound",       "name": "Meteor Strike",       "desc": "Hit 5 enemies with one ground pound",   "stat": "bestPound",     "target": 5 },
+  { "id": "score50k",    "name": "High Flyer",          "desc": "Score 50,000 points in one run",        "stat": "bestScore",     "target": 50000 }
+]

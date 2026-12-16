@@ -1,0 +1,269 @@
+{
+  "earn": {
+    "perKill": 2,
+    "perWave": 15,
+    "perBoss": 150,
+    "scoreDivisor": 400,
+    "pickupMin": 3,
+    "pickupMax": 8
+  },
+  "tabs": [
+    {
+      "id": "skins",
+      "name": "Skins"
+    },
+    {
+      "id": "weapons",
+      "name": "Weapons"
+    },
+    {
+      "id": "perks",
+      "name": "Perks"
+    },
+    {
+      "id": "market",
+      "name": "Marketplace"
+    },
+    {
+      "id": "bank",
+      "name": "Bank"
+    }
+  ],
+  "skins": [
+    {
+      "id": "classic",
+      "name": "Classic Dodo",
+      "price": 0,
+      "rarity": "common",
+      "body": "#7a8798",
+      "belly": "#c9d1db",
+      "beak": "#e8b640",
+      "wing": "#5d6a7c",
+      "glow": null,
+      "currency": "feathers"
+    },
+    {
+      "id": "flamingo",
+      "name": "Flamingodo",
+      "price": 450,
+      "rarity": "common",
+      "body": "#ff7aa8",
+      "belly": "#ffd0e0",
+      "beak": "#2b2b2b",
+      "wing": "#e05a8a",
+      "glow": null,
+      "currency": "feathers"
+    },
+    {
+      "id": "arctic",
+      "name": "Arctic Ranger",
+      "price": 600,
+      "rarity": "rare",
+      "body": "#e8f2ff",
+      "belly": "#ffffff",
+      "beak": "#ff9a3c",
+      "wing": "#a9c7e8",
+      "glow": null,
+      "currency": "feathers"
+    },
+    {
+      "id": "jungle",
+      "name": "Jungle Commando",
+      "price": 750,
+      "rarity": "rare",
+      "body": "#4d6b32",
+      "belly": "#a3b86c",
+      "beak": "#d9a33a",
+      "wing": "#2f4a1e",
+      "glow": null,
+      "currency": "feathers"
+    },
+    {
+      "id": "neon",
+      "name": "Neon Runner",
+      "price": 1100,
+      "rarity": "epic",
+      "body": "#1a1030",
+      "belly": "#2a1850",
+      "beak": "#00f0ff",
+      "wing": "#ff2bd6",
+      "glow": "#00f0ff",
+      "currency": "feathers"
+    },
+    {
+      "id": "shadow",
+      "name": "Shadow Cyborg",
+      "price": 1400,
+      "rarity": "epic",
+      "body": "#22242c",
+      "belly": "#3a3d48",
+      "beak": "#ff3040",
+      "wing": "#14151a",
+      "glow": "#ff3040",
+      "currency": "feathers"
+    },
+    {
+      "id": "alien",
+      "name": "Xeno Dodo",
+      "price": 35,
+      "rarity": "legendary",
+      "body": "#5be38a",
+      "belly": "#c4ffd8",
+      "beak": "#b04bff",
+      "wing": "#2fae63",
+      "glow": "#7dff9e",
+      "currency": "bucks"
+    },
+    {
+      "id": "golden",
+      "name": "Golden Legend",
+      "price": 60,
+      "rarity": "legendary",
+      "body": "#e6b422",
+      "belly": "#fff0a8",
+      "beak": "#ffffff",
+      "wing": "#b8860b",
+      "glow": "#ffd54a",
+      "currency": "bucks"
+    },
+    {
+      "id": "cyborg",
+      "name": "Dodocyborg Prime",
+      "price": 120,
+      "currency": "bucks",
+      "rarity": "legendary",
+      "body": "#3b4a63",
+      "belly": "#9fb3d1",
+      "beak": "#3ee6ff",
+      "wing": "#1c2433",
+      "glow": "#3ee6ff"
+    }
+  ],
+  "weapons": [
+    {
+      "id": "scatter",
+      "price": 400,
+      "desc": "Unlock the Scatter Clutch from level 1 in every run."
+    },
+    {
+      "id": "rapid",
+      "price": 700,
+      "desc": "Unlock the Rapid Pecker from level 1 in every run."
+    },
+    {
+      "id": "golden",
+      "price": 1200,
+      "desc": "Unlock the Golden Egg Launcher from level 1 in every run."
+    }
+  ],
+  "perks": [
+    {
+      "id": "vitality",
+      "name": "Vitality",
+      "desc": "+10 max health per rank",
+      "stat": "maxHealth",
+      "perRank": 10,
+      "maxRank": 5,
+      "basePrice": 200,
+      "growth": 1.6
+    },
+    {
+      "id": "power",
+      "name": "Beak Power",
+      "desc": "+6% damage per rank",
+      "stat": "damage",
+      "perRank": 0.06,
+      "maxRank": 5,
+      "basePrice": 250,
+      "growth": 1.6
+    },
+    {
+      "id": "agility",
+      "name": "Agility",
+      "desc": "+4% move speed per rank",
+      "stat": "speed",
+      "perRank": 0.04,
+      "maxRank": 5,
+      "basePrice": 200,
+      "growth": 1.55
+    },
+    {
+      "id": "greed",
+      "name": "Feather Greed",
+      "desc": "+10% Golden Feathers earned per rank",
+      "stat": "coinGain",
+      "perRank": 0.1,
+      "maxRank": 5,
+      "basePrice": 300,
+      "growth": 1.7
+    },
+    {
+      "id": "scholar",
+      "name": "Quick Learner",
+      "desc": "+8% XP earned per rank",
+      "stat": "xpGain",
+      "perRank": 0.08,
+      "maxRank": 5,
+      "basePrice": 250,
+      "growth": 1.6
+    },
+    {
+      "id": "phoenix",
+      "name": "Phoenix Egg",
+      "desc": "Revive once per run with 50% health",
+      "stat": "revives",
+      "perRank": 1,
+      "maxRank": 1,
+      "basePrice": 40,
+      "growth": 1,
+      "currency": "bucks"
+    }
+  ],
+  "market": {
+    "trader": "Old Gull the Trader",
+    "greetings": [
+      "Fresh stock, straight off the boat from Mauritius!",
+      "Feathers for wares, wares for feathers. Simple.",
+      "Psst... I saved the shiny ones for you.",
+      "Prices this good won't last past midnight!"
+    ],
+    "dealsPerDay": 4,
+    "discountMin": 0.2,
+    "discountMax": 0.5,
+    "sellbackRate": 0.5,
+    "bundles": [
+      {
+        "id": "starter",
+        "name": "Starter Flock Bundle",
+        "desc": "Flamingodo skin + Vitality rank",
+        "price": 520,
+        "grants": [
+          {
+            "type": "skin",
+            "id": "flamingo"
+          },
+          {
+            "type": "perk",
+            "id": "vitality"
+          }
+        ]
+      },
+      {
+        "id": "warrior",
+        "name": "Warrior Bundle",
+        "desc": "Scatter Clutch + Beak Power rank",
+        "price": 560,
+        "grants": [
+          {
+            "type": "weapon",
+            "id": "scatter"
+          },
+          {
+            "type": "perk",
+            "id": "power"
+          }
+        ]
+      }
+    ]
+  }
+}
