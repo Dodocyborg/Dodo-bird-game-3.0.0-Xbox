@@ -66,7 +66,7 @@ export class Menus {
   focusables() {
     const s = this.current && $(this.current);
     if (!s) return [];
-    return [...s.querySelectorAll('button:not([disabled]), .card, input, select')].filter((el) => el.offsetParent !== null);
+    return [...s.querySelectorAll('button, .card, input, select')].filter((el) => el.offsetParent !== null);
   }
 
   applyFocus(scroll = true) {
@@ -96,7 +96,9 @@ export class Menus {
     }
     if (nav === 'accept' && el) {
       if (el.type === 'checkbox') { el.checked = !el.checked; return this.onSetting(el); }
-      return el.click();
+      if (el.disabled) return;
+      el.click();
+      return this.applyFocus(false);
     }
     const delta = nav === 'up' || nav === 'left' ? -1 : nav === 'down' || nav === 'right' ? 1 : 0;
     if (delta && list.length) { this.focus = (this.focus + delta + list.length) % list.length; this.applyFocus(); this.game.audio.play('uiMove'); }
