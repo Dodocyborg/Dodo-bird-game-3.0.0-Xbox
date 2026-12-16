@@ -35,7 +35,7 @@ export class Input {
       if (!this.keys.has(e.code)) this.keysPressed.add(e.code);
       this.keys.add(e.code);
       this.lastDevice = 'kb'; this.anyPressed = true;
-      if (['Space', 'Tab', 'ArrowUp', 'ArrowDown'].includes(e.code)) e.preventDefault();
+      if (['Space', 'Tab', 'ArrowUp', 'ArrowDown', 'Enter', 'NumpadEnter'].includes(e.code) && e.target.tagName !== 'SELECT') e.preventDefault();
     });
     addEventListener('keyup', (e) => this.keys.delete(e.code));
     addEventListener('blur', () => { this.keys.clear(); this.mouse.clear(); });
@@ -121,7 +121,7 @@ export class Input {
     if (k.has('ArrowDown') || k.has('KeyS') || this.padHit(PAD.DOWN) || (ax > 0.6 && prevAx <= 0.6)) return 'down';
     if (k.has('ArrowLeft') || this.padHit(PAD.LEFT) || (axh < -0.6 && prevAxh >= -0.6)) return 'left';
     if (k.has('ArrowRight') || this.padHit(PAD.RIGHT) || (axh > 0.6 && prevAxh <= 0.6)) return 'right';
-    if (this.padHit(PAD.A)) return 'accept';
+    if (this.padHit(PAD.A) || k.has('Enter') || k.has('NumpadEnter') || k.has('Space')) return 'accept';
     if (this.padHit(PAD.B) || k.has('Escape') || k.has('Backspace')) return 'back';
     if (this.padHit(PAD.LB)) return 'tabPrev';
     if (this.padHit(PAD.RB)) return 'tabNext';
