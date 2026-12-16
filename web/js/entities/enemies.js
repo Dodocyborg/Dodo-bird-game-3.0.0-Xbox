@@ -44,7 +44,12 @@ export class Enemies {
     this.tmp = new THREE.Vector3();
   }
 
-  clear() { for (const e of this.list) this.scene.remove(e.mesh); this.list.length = 0; }
+  remove(e) {
+    this.scene.remove(e.mesh);
+    e.mesh.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
+  }
+
+  clear() { for (const e of this.list) if (!e.dead) this.remove(e); this.list.length = 0; }
 
   get boss() { return this.list.find((e) => e.type === 'boss' && !e.dead) || null; }
 
@@ -70,7 +75,7 @@ export class Enemies {
     if (e.dead) return false;
     e.hp -= amount;
     e.flash = 0.12;
-    if (e.hp <= 0) { e.dead = true; this.scene.remove(e.mesh); return true; }
+    if (e.hp <= 0) { e.dead = true; this.remove(e); return true; }
     return false;
   }
 
