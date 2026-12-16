@@ -52,6 +52,7 @@ export const flow = {
   pause() {
     if (this.state !== 'playing') return;
     this.state = 'paused';
+    if (this.chatOpen) this.closeChat();
     this.navBlockUntil = performance.now() + 350;
     this.input.unlock();
     const c = this.combat, p = this.prog;
