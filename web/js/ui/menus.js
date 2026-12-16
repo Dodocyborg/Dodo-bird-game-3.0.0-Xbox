@@ -38,9 +38,13 @@ export class Menus {
     $('pad-table').innerHTML = PAD.map(([a, k]) => `<tr><td>${a}</td><td><kbd>${k}</kbd></td></tr>`).join('');
   }
 
-  hideAll() { document.querySelectorAll('.screen').forEach((s) => s.classList.add('hidden')); this.current = null; }
+  blurActive() { const a = document.activeElement; if (a && a !== document.body) a.blur(); }
+
+  hideAll() {
+    this.blurActive(); document.querySelectorAll('.screen').forEach((s) => s.classList.add('hidden')); this.current = null; }
 
   show(id, push = true) {
+    this.blurActive();
     if (push && this.current && this.current !== id && !['boot', 'title'].includes(this.current)) this.stack.push(this.current);
     document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('hidden', s.id !== id));
     this.current = id;

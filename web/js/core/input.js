@@ -32,10 +32,11 @@ export class Input {
 
     addEventListener('keydown', (e) => {
       if (e.target && e.target.tagName === 'INPUT') return;
+      if (['Enter', 'NumpadEnter', 'Space'].includes(e.code) && e.target !== document.body && e.target.tagName !== 'CANVAS') return;
       if (!this.keys.has(e.code)) this.keysPressed.add(e.code);
       this.keys.add(e.code);
       this.lastDevice = 'kb'; this.anyPressed = true;
-      if (['Space', 'Tab', 'ArrowUp', 'ArrowDown', 'Enter', 'NumpadEnter'].includes(e.code) && e.target.tagName !== 'SELECT') e.preventDefault();
+      if (['Space', 'Tab', 'ArrowUp', 'ArrowDown', 'Enter', 'NumpadEnter'].includes(e.code)) e.preventDefault();
     });
     addEventListener('keyup', (e) => this.keys.delete(e.code));
     addEventListener('blur', () => { this.keys.clear(); this.mouse.clear(); });
