@@ -1,0 +1,92 @@
+{
+  "realMoney": false,
+  "bankName": "First National Bank of Mauritius",
+  "currencies": {
+    "feathers": {
+      "name": "Golden Feathers",
+      "short": "Feathers",
+      "symbol": "✦",
+      "color": "#ffcc4d"
+    },
+    "bucks": {
+      "name": "Dodo Bucks",
+      "short": "Bucks",
+      "symbol": "D$",
+      "color": "#5cff9a"
+    }
+  },
+  "start": {
+    "feathers": 250,
+    "bucks": 10
+  },
+  "interest": {
+    "ratePerHour": 0.01,
+    "maxHours": 72,
+    "minBalance": 100,
+    "tiers": [
+      {
+        "name": "Hatchling Account",
+        "min": 0,
+        "bonus": 0
+      },
+      {
+        "name": "Fledgling Account",
+        "min": 2500,
+        "bonus": 0.0025
+      },
+      {
+        "name": "Golden Nest Vault",
+        "min": 15000,
+        "bonus": 0.005
+      }
+    ]
+  },
+  "exchange": {
+    "feathersPerBuck": 120,
+    "buckToFeathers": 90
+  },
+  "daily": [
+    {
+      "feathers": 100
+    },
+    {
+      "feathers": 150
+    },
+    {
+      "feathers": 200,
+      "bucks": 2
+    },
+    {
+      "feathers": 250
+    },
+    {
+      "feathers": 300
+    },
+    {
+      "feathers": 400,
+      "bucks": 3
+    },
+    {
+      "feathers": 600,
+      "bucks": 10
+    }
+  ],
+  "bucksRewards": {
+    "achievement": 5,
+    "boss": 3,
+    "wave10": 5,
+    "levelUp": 0
+  },
+  "historyLimit": 60,
+  "fees": {
+    "dev": 0.05,
+    "company": 0.02,
+    "devLabel": "Dev Fee",
+    "companyLabel": "Company",
+    "appliesTo": [
+      "purchase",
+      "sale",
+      "exchange"
+    ]
+  }
+}

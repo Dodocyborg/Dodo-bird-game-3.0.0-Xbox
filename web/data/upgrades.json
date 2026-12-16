@@ -1,0 +1,14 @@
+[
+  { "id": "feathers",  "name": "Thick Feathers",   "icon": "\u2665", "desc": "+25 max health and heal 25",        "stat": "maxHealth",     "op": "add", "value": 25, "rarity": "common" },
+  { "id": "beak",      "name": "Sharpened Beak",   "icon": "\u2694", "desc": "+20% damage",                        "stat": "damageMul",     "op": "mul", "value": 1.2, "rarity": "common" },
+  { "id": "wings",     "name": "Swift Wings",      "icon": "\u27a4", "desc": "+10% movement speed",                "stat": "speedMul",      "op": "mul", "value": 1.1, "rarity": "common" },
+  { "id": "trigger",   "name": "Hair Trigger",     "icon": "\u26a1", "desc": "Fire 15% faster",                    "stat": "fireRateMul",   "op": "mul", "value": 0.85, "rarity": "common" },
+  { "id": "dash",      "name": "Turbo Dash",       "icon": "\u00bb", "desc": "Dash cooldown -25%",                 "stat": "dashCdMul",     "op": "mul", "value": 0.75, "rarity": "common" },
+  { "id": "regen",     "name": "Dodo Resilience",  "icon": "\u271a", "desc": "Regenerate 1 HP per second",         "stat": "regen",         "op": "add", "value": 1, "rarity": "rare" },
+  { "id": "vampire",   "name": "Hungry Bird",      "icon": "\u2763", "desc": "Heal 3 HP per kill",                 "stat": "lifesteal",     "op": "add", "value": 3, "rarity": "rare" },
+  { "id": "multishot", "name": "Double Clutch",    "icon": "\u2042", "desc": "+1 egg per shot",                    "stat": "multishot",     "op": "add", "value": 1, "rarity": "epic" },
+  { "id": "crit",      "name": "Eagle Eye",        "icon": "\u2738", "desc": "+12% critical hit chance (x2 dmg)", "stat": "critChance",    "op": "add", "value": 0.12, "rarity": "rare" },
+  { "id": "magnet",    "name": "Shiny Collector",  "icon": "\u25ce", "desc": "+60% pickup radius",                 "stat": "magnet",        "op": "mul", "value": 1.6, "rarity": "common" },
+  { "id": "quake",     "name": "Meteor Belly",     "icon": "\u2604", "desc": "Ground pound radius +35%, dmg +50%", "stat": "poundMul",      "op": "mul", "value": 1.4, "rarity": "rare" },
+  { "id": "velocity",  "name": "Aerodynamic Eggs", "icon": "\u27b6", "desc": "+25% egg speed",                     "stat": "projSpeedMul",  "op": "mul", "value": 1.25, "rarity": "common" }
+]

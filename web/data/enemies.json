@@ -1,0 +1,7 @@
+{
+  "drone":   { "name": "Void Drone",     "behavior": "chase",  "hp": 2,  "speed": 5.5, "damage": 12, "radius": 1.2, "scale": 1.0, "points": 100,  "xp": 20,  "color": "#7a3cff", "unlockWave": 1, "weight": 10 },
+  "charger": { "name": "Spike Charger",  "behavior": "charge", "hp": 3,  "speed": 4.0, "chargeSpeed": 26, "damage": 18, "radius": 1.3, "scale": 1.1, "points": 150, "xp": 30, "color": "#ff4a3c", "unlockWave": 2, "weight": 6 },
+  "spitter": { "name": "Plasma Spitter", "behavior": "ranged", "hp": 3,  "speed": 3.5, "damage": 10, "radius": 1.2, "scale": 1.0, "points": 175, "xp": 35, "color": "#21e6a0", "range": 26, "fireRate": 2.2, "projectileSpeed": 22, "unlockWave": 3, "weight": 5 },
+  "tank":    { "name": "Iron Orb",       "behavior": "chase",  "hp": 10, "speed": 3.0, "damage": 22, "radius": 2.1, "scale": 1.8, "points": 400, "xp": 80, "color": "#9a9aa8", "unlockWave": 4, "weight": 3 },
+  "boss":    { "name": "Void Overlord",  "behavior": "boss",   "hp": 70, "hpPerWave": 14, "speed": 3.2, "damage": 25, "radius": 5.0, "scale": 4.2, "points": 5000, "xp": 500, "color": "#d020ff", "projectileSpeed": 18, "unlockWave": 999, "weight": 0 }
+}
