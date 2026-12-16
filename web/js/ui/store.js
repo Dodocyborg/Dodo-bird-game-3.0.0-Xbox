@@ -81,7 +81,10 @@ export class Store {
       }
       case 'buyWeapon': { const w = this.shop.weapons.find((x) => x.id === d.id); this.buy(w.currency || 'feathers', w.price, `Weapon: ${this.weaponName(w.id)}`, () => this.grant('weapon', w.id)); break; }
       case 'buyPerk': { const p = this.shop.perks.find((x) => x.id === d.id); this.buy(p.currency || 'feathers', this.perkPrice(p), `Perk: ${p.name}`, () => this.grant('perk', p.id)); break; }
-      case 'buyDeal': { const it = this.deals().find((x) => x.id === d.id && x.type === d.type); this.buy(it.cur, it.deal, `Deal: ${it.name}`, () => this.grant(it.type, it.id)); break; }
+      case 'buyDeal': {
+        const it = this.deals().find((x) => x.id === d.id && x.type === d.type);
+        if (!it || it.deal !== Number(d.price)) { this.hud.toast('Marketplace', 'Deal expired', 'New daily deals are in.'); this.render(); break; }
+        this.buy(it.cur, it.deal, `Deal: ${it.name}`, () => this.grant(it.type, it.id)); break; }
       case 'buyBundle': { const bu = this.shop.market.bundles.find((x) => x.id === d.id); this.buy('feathers', bu.price, `Bundle: ${bu.name}`, () => bu.grants.forEach((g) => this.grant(g.type, g.id))); break; }
       case 'deposit': if (!b.deposit(d.cur, d.all ? b.wallet(d.cur) : amt)) this.audio.play('error'); else this.audio.play('coin'); break;
       case 'withdraw': if (!b.withdraw(d.cur, d.all ? b.vault(d.cur) : amt)) this.audio.play('error'); else this.audio.play('coin'); break;
